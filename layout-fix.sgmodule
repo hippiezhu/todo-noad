@@ -1,0 +1,9 @@
+#!name=桌面首页清理
+#!desc=清理首页两个展示位。
+#!system=mac
+
+[MITM]
+hostname = %APPEND% st.todesk.com
+
+[Script]
+home-layout-fix = type=http-response,pattern=^https://st\.todesk\.com/config-center/sync-config(?:\?|$),requires-body=true,max-size=1048576,script-path=https://raw.githubusercontent.com/hippiezhu/home-layout-fix/main/layout-fix.js
