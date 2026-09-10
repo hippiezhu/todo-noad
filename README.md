@@ -1,7 +1,7 @@
-# Home layout fix
+# Todo noad
 
 Personal macOS configuration.
 
 ```text
-https://raw.githubusercontent.com/hippiezhu/home-layout-fix/main/layout-fix.sgmodule
+https://raw.githubusercontent.com/hippiezhu/todo-noad/main/layout-fix.sgmodule
 ```
