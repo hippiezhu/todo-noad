@@ -1,0 +1,20 @@
+#!name=远程桌面去广告
+#!desc=清理 ToDesk 首页及向日葵广告，拦截向日葵升级包。
+#!version=1
+
+[Rule]
+DOMAIN,client-api-v2.oray.com,REJECT #!REQUIREMENT SYSTEM == 'macOS'
+DOMAIN,dl.oray.com,REJECT
+DOMAIN,d-cdn.oray.com,REJECT
+DOMAIN,dw.oray.com,REJECT
+
+[Map Local]
+# 向日葵广告接口参考可莉的向日葵去广告模块
+^https://client-api-v2\.oray\.com/materials/SLCC_iOS_DEVICE_FREE\? data-type=text data="{}" status-code=200 header="Content-Type:application/json" #!REQUIREMENT SYSTEM == 'iOS'
+
+[Script]
+todo-noad = type=http-response,pattern=^https://st\.todesk\.com/config-center/sync-config(?:\?|$),requires-body=true,max-size=1048576,script-path=https://raw.githubusercontent.com/hippiezhu/todo-noad/main/layout-fix.js #!REQUIREMENT SYSTEM == 'macOS'
+
+[MITM]
+hostname = %APPEND% st.todesk.com #!REQUIREMENT SYSTEM == 'macOS'
+hostname = %APPEND% client-api-v2.oray.com #!REQUIREMENT SYSTEM == 'iOS'
